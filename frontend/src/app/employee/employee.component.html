@@ -1,0 +1,90 @@
+<div class="container">
+
+  <h2>Employee Management</h2>
+
+  <form
+    [formGroup]="employeeForm"
+    (ngSubmit)="onSubmit()">
+
+    <input
+      type="text"
+      placeholder="Name"
+      formControlName="name">
+
+    <input
+      type="email"
+      placeholder="Email"
+      formControlName="email">
+
+    <input
+      type="text"
+      placeholder="Department"
+      formControlName="department">
+
+    <button type="submit">
+
+      {{ selectedEmployeeId
+      ? 'Update Employee'
+      : 'Create Employee' }}
+
+    </button>
+
+    <button
+      type="button"
+      *ngIf="selectedEmployeeId"
+      (click)="cancelEdit()">
+
+      Cancel
+
+    </button>
+
+  </form>
+
+  <hr>
+
+  <table>
+
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Department</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr *ngFor="let employee of employees">
+
+      <td>{{ employee.id }}</td>
+      <td>{{ employee.name }}</td>
+      <td>{{ employee.email }}</td>
+      <td>{{ employee.department }}</td>
+
+      <td>
+
+        <button
+          (click)="editEmployee(employee)">
+
+          Edit
+
+        </button>
+
+        <button
+          (click)="deleteEmployee(employee.id!)">
+
+          Delete
+
+        </button>
+
+      </td>
+
+    </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

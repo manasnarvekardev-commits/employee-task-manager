@@ -1,0 +1,136 @@
+<div class="page-container">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Task Management</h1>
+      <p>Create, assign and manage employee tasks</p>
+    </div>
+
+  </div>
+
+  <!-- Task Form Card -->
+
+  <div class="card">
+
+    <h2>Create New Task</h2>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-row">
+
+        <div class="form-group">
+
+          <label>Title</label>
+
+          <input
+            type="text"
+            formControlName="title"
+            placeholder="Enter task title">
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Employee</label>
+
+          <select formControlName="employeeId">
+
+            <option value="">Select Employee</option>
+
+            <option
+              *ngFor="let employee of employees"
+              [value]="employee.id">
+
+              {{ employee.name }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <div class="form-group">
+
+        <label>Description</label>
+
+        <textarea
+          rows="3"
+          formControlName="description"
+          placeholder="Enter task description">
+
+        </textarea>
+
+      </div>
+
+      <div class="button-row">
+
+        <button type="submit">
+
+          Create Task
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- Task Table Card -->
+
+  <div class="card">
+
+    <h2>Task List</h2>
+
+    <table>
+
+      <thead>
+
+      <tr>
+
+        <th>ID</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Employee</th>
+        <th>Actions</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr *ngFor="let task of tasks">
+
+        <td>{{ task.id }}</td>
+
+        <td>{{ task.title }}</td>
+
+        <td>{{ task.description }}</td>
+
+        <td>{{ task.employeeName }}</td>
+
+        <td>
+
+          <button
+            class="delete-btn"
+            (click)="deleteTask(task.id)">
+
+            Delete
+
+          </button>
+
+        </td>
+
+      </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
