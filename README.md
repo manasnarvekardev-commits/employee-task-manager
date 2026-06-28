@@ -91,11 +91,3 @@ Runs on:
 ```
 http://localhost:4200
 ```
-
-## Future Improvements
-
-- Update Task
-- Task Status
-- Search & Filter
-- Spring Security (JWT)
-- Docker
